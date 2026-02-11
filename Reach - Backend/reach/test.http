@@ -1,0 +1,168 @@
+### ==========================================
+### 1. HEALTH CHECK
+### ==========================================
+GET http://localhost:8080/api/users/health
+
+### ==========================================
+### 2. REGISTRATION (SUCCESS)
+### ==========================================
+# @name register
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+    "email": "creator2.test@example.com",
+    "password": "Password123!",
+    "confirmPassword": "Password123!",
+    "role": "CREATOR"
+}
+
+### ==========================================
+### 3. REGISTRATION (FAIL: PASSWORDS DON'T MATCH)
+### ==========================================
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+    "email": "typo@example.com",
+    "password": "Password123!",
+    "confirmPassword": "DifferentPassword456",
+    "role": "CREATOR"
+}
+
+### ==========================================
+### 4. REGISTRATION (FAIL: INVALID EMAIL)
+### ==========================================
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+    "email": "not-an-email",
+    "password": "123",
+    "confirmPassword": "123",
+    "role": "BRAND"
+}
+
+### ==========================================
+### 5. VIEW ALL USERS
+### ==========================================
+# Note: Path updated to /all to match UserController
+GET http://localhost:8080/api/users/all
+
+### ==========================================
+### 6. VERIFY ACCOUNT
+### ==========================================
+# STEP: 
+# 1. Look at your Spring Boot Console/Logs or Database.
+# 2. Copy the 'verification_token' for creator.test@example.com.
+# 3. Paste it below.
+GET http://localhost:8080/api/users/verify?token=7804d1b8-36ae-48bf-8c5b-1b302f83384e
+
+### ==========================================
+### 7. LOGIN (GET JWT TOKEN)
+### ==========================================
+# @name login
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+    "email": "creator2.test@example.com",
+    "password": "Password123!",
+    "role": "CREATOR"
+}
+
+
+# @name login-poorna
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+    "email": "poornakala@gmail.com",
+    "password": "Password123!",
+    "role": "CREATOR"
+}
+
+### ==========================================
+### 8. ACCESS PROTECTED PROFILE
+### ==========================================
+# Replace 'PASTE_TOKEN_HERE' with the token value from the Login response above.
+GET http://localhost:8080/api/users/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjcmVhdG9yMi50ZXN0QGV4YW1wbGUuY29tIiwiaWF0IjoxNzY5NTUyODIyLCJleHAiOjE3Njk2MzkyMjJ9.L7aSkhePGnTtSnfd7vv5YFUwPZtE3DC5hk5vYNz-Qrs
+
+### ==========================================
+### 9. DELETE USER (CLEANUP)
+### ==========================================
+# Replace '1' with the actual ID from the "View All Users" list
+DELETE http://localhost:8080/api/users/3
+
+### Test CORS Pre-flight for Login
+OPTIONS http://localhost:8080/api/users/login
+Origin: http://localhost:5173
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: Content-Type
+
+### ==========================================
+### 10. UPDATE CREATOR PROFILE (NEW ONBOARDING)
+### ==========================================
+# POST /api/profile/creator
+# @name updateCreator
+POST http://localhost:8080/api/profile/creator
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "Rock",
+  "lastName": "Star",
+  "bio": "I am a high-energy content creator specializing in tech and music.",
+  "address": "123 Creator Lane, Suite 100",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "country": "India",
+  "pincode": "400001",
+  "phoneNumber": "9876543210",
+  "phoneExtension": "+91",
+  "instagramHandle": "@rockstar_official",
+  "youtubeChannelName": "RockStarTech",
+  "niche": "TECH",
+  "pricePerPost": 500.00,
+  "pricePerReel": 1200.00,
+  "pricePerStory": 250.00,
+  "currency": "INR",
+  "portfolioLinks": [
+    "https://instagram.com/reel/abc",
+    "https://youtube.com/watch?v=xyz"
+  ],
+  "profilePictureUrl": "https://reach-assets.com/profiles/rockstar.jpg"
+}
+
+### ==========================================
+### 11. UPDATE BRAND PROFILE (NEW ONBOARDING)
+### ==========================================
+# POST /api/profile/brand
+# @name updateBrand
+POST http://localhost:8080/api/profile/brand
+Content-Type: application/json
+Authorization: Bearer
+
+{
+  "companyName": "Reach Marketing Inc.",
+  "industry": "TECH & SOFTWARE",
+  "website": "https://reach.com",
+  "location": "New York, USA",
+  "description": "The leading platform for influencer discovery and campaign management.",
+  "instagramHandle": "@reach_global",
+  "companySize": "11-50",
+  "logoUrl": "https://reach-assets.com/logos/reach_main.png"
+}
+
+
+### ==========================================
+### 12. REFRESH TOKEN (GET NEW JWT)
+### ==========================================
+# @name refreshToken
+POST http://localhost:8080/api/users/refresh-token
+Content-Type: application/json
+
+{
+    "refreshToken": "f137bb93-3d83-4c00-bde7-620e75443b18"
+}

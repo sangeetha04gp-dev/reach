@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #FF007A; /* Hot Pink */
+  --color-brand-secondary: #00F0FF; /* Electric Cyan */
+  --color-brand-accent: #FFD600; /* Cyber Yellow */
+}
+
+body {
+  background-color: #fdfcf6; /* A warm, creamy white instead of cold white */
+}
